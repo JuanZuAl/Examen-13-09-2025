@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firmament - Equipos de Astronomía</title>
+    <style>
+        /* Estilos Generales */
+        
+         :root {
+            --color-dark-blue: #0A192F;
+            /* Azul medianoche */
+            --color-light-blue: #1C3C6B;
+            /* Azul noche */
+            --color-star-yellow: #FFC107;
+            /* Amarillo estelar */
+            --color-nebula-purple: #7B3EAB;
+            /* Púrpura de nebulosa */
+            --color-white: #F0F2F5;
+            /* Blanco lunar */
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-dark-blue);
+            color: var(--color-white);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+        /* --- Encabezado y Navegación --- */
+        
+        header {
+            background: rgba(10, 25, 47, 0.8);
+            color: var(--color-white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            /* Ajusta la alineación del logo y el título */
+            align-items: center;
+            flex-wrap: wrap;
+            /* Permite que los elementos se envuelvan en pantallas pequeñas */
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+            /* Espacio entre el logo y el título */
+        }
+        
+        .logo img {
+            height: 50px;
+            /* Tamaño del logo */
+            margin-right: 10px;
+            border-radius: 5px;
+            /* Pequeño redondeo para el logo */
+        }
+        
+        header h1 {
+            margin: 0;
+            text-align: center;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: var(--color-star-yellow);
+        }
+        
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        /* --- Secciones y Componentes --- */
+        
+        section {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            color: var(--color-star-yellow);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: '';
+            width: 80%;
+            height: 4px;
+            background-color: var(--color-nebula-purple);
+            position: absolute;
+            left: 10%;
+            bottom: -10px;
+            border-radius: 5px;
+        }
+        /* Hero Section */
+        
+        .hero {
+            background: url('https://source.unsplash.com/1600x900/?constellation,telescope') no-repeat center center/cover;
+            color: var(--color-white);
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--color-star-yellow);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-button {
+            background-color: var(--color-nebula-purple);
+            color: var(--color-white);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--color-light-blue);
+            transform: scale(1.05);
+        }
+        /* Tablas */
+        
+        .table-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background-color: var(--color-light-blue);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        td {
+            padding: 2rem;
+            vertical-align: top;
+            text-align: left;
+        }
+        
+        .history-table td {
+            width: 50%;
+        }
+        
+        .history-table img {
+            max-width: 100%;
+            border-radius: 10px;
+            display: block;
+        }
+        
+        .products-table td {
+            width: 33.3%;
+            border: 1px solid var(--color-dark-blue);
+            text-align: center;
+        }
+        
+        .products-table img {
+            width: 100%;
+            height: auto;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .products-table h3 {
+            color: var(--color-star-yellow);
+        }
+        
+        .products-table p {
+            color: var(--color-white);
+        }
+        
+        .products-table .buy-button {
+            background-color: #25D366;
+            /* WhatsApp Green */
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        
+        .products-table .buy-button:hover {
+            background-color: #128C7E;
+        }
+        
+        .gallery-table td {
+            width: 33.3%;
+            padding: 10px;
+            border: none;
+        }
+        
+        .gallery-table img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-table img:hover {
+            transform: scale(1.05);
+        }
+        /* Formulario de Contacto */
+        
+        .contact-form {
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            background-color: var(--color-light-blue);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: left;
+        }
+        
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--color-star-yellow);
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--color-dark-blue);
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            background-color: var(--color-dark-blue);
+            color: var(--color-white);
+        }
+        
+        .contact-form textarea {
+            resize: vertical;
+        }
+        
+        .contact-form button {
+            display: block;
+            width: 100%;
+            background-color: var(--color-nebula-purple);
+            color: var(--color-white);
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .contact-form button:hover {
+            background-color: var(--color-star-yellow);
+        }
+        /* Pie de página */
+        
+        footer {
+            background: var(--color-dark-blue);
+            color: var(--color-white);
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            border-top: 2px solid var(--color-nebula-purple);
+        }
+        
+        .logo {
+            width: 100px;
+            border-radius: 100px;
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="img/logo.png" alt="Logo de Firmament">
+                    <h1>Firmament</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="empresa.html">Empresa</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="galeria" class="container">
+            <h2>Galería Cósmica</h2>
+            <div class="table-container">
+                <table class="gallery-table">
+                    <tr>
+                        <td><img src="img/foto8.jfif" alt="Agujero Negro "></td>
+                        <td><img src="img/foto11.jfif" alt="Cuasar"></td>
+                        <td><img src="img/foto12.jfif " alt="Pulsar"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="img/foto1.jfif" alt="Agujero Negro "></td>
+                        <td><img src="img/foto2.jfif" alt="Cuasar"></td>
+                        <td><img src="img/foto3.jfif " alt="Pulsar"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="img/foto5.jfif" alt="Agujero Negro "></td>
+                        <td><img src="img/foto6.jfif" alt="Cuasar"></td>
+                        <td><img src="img/foto7.jfif " alt="Pulsar"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="img/foto9.jfif" alt="Agujero Negro "></td>
+                        <td><img src="img/foto10.jfif" alt="Cuasar"></td>
+                        <td><img src="img/foto4.jpg " alt="Pulsar"></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Firmament. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+
+</html>
